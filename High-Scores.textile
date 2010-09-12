@@ -1,3 +1,9 @@
-name: beginner/intermediate
+The score must be based off the Epic result in the latest version of ruby-warrior (which requires a script that runs from start to finish).
 
-scudco: -/308
+You must post your solution to prove it.
+
+h2. Beginner
+# *k776: 580*  ( "code":http://wiki.github.com/ryanb/ruby-warrior/k776s-beginner-code )
+
+h2. Intermediate
+# scudco: 308  ( no code to prove score )
