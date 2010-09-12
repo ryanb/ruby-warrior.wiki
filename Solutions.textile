@@ -1,2 +1,3 @@
 [[curi's code]]
-[Subsumption Architecture by Rodney Brooks](http://github.com/akkartik/brooks-ruby-warrior/tree/master)
+
+"Using the Subsumption Architecture by Rodney Brooks":http://github.com/akkartik/brooks-ruby-warrior/tree/master
