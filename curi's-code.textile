@@ -1,7 +1,7 @@
 Hi, I beat it (what’s out so far is 7 levels of beginner and 6 of intermediate). Here is my code at the end of intermediate if anyone wants it. I like my short play_turn method.
 
 class Player
-  attr_accessor :warrior, :last_health, :ticks, :heading, :last_heading_change, :fighting, :retreated
+  attr_accessor :warrior, :last_health, :ticks, :retreated
 
   Directions = [:forward, :left, :backward, :right]
   RetreatDirections = [:backward, :left, :right, :forward]
@@ -17,9 +17,7 @@ class Player
     puts "my health is: #{warrior.health}"
     self.warrior = warrior
     self.ticks += 1
-
     action = feel_around || handle_retreat || handle_attacks || handle_resting || handle_captives || handle_post_retreat_walking
-
     walk_towards_stairs if !action
     self.last_health = warrior.health
   end
