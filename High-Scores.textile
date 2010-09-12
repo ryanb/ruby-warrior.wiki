@@ -4,7 +4,7 @@ You must post your solution to prove it.
 
 h2. Beginner
 # *k776: 580*  ( "code":http://wiki.github.com/ryanb/ruby-warrior/k776s-beginner-code )
-# jspillers: 601 ( "code":http://github.com/jspillers/ruby-warrior-beginner-tower )
+# *jspillers: 601 ( "code":http://github.com/jspillers/ruby-warrior-beginner-tower )
 
 h2. Intermediate
 # scudco: 308  ( no code to prove score )
