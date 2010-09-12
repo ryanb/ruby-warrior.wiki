@@ -1,4 +1,4 @@
-Hi, I beat it (what’s out so far is 7 levels of beginner and 6 of intermediate). Here is my code at the end of intermediate if anyone wants it. I like my short play_turn method.
+Hi, I beat it (what’s out so far is 7 levels of beginner and 6 of intermediate). Here is my code at the end of intermediate if anyone wants it. I like my short play_turn method. i made no attempt to get max points.
 
 class Player
   attr_accessor :warrior, :last_health, :ticks, :retreated
