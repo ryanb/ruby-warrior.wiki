@@ -1,1 +1,1 @@
-I beat it. I posted my code here: http://wiki.github.com/ryanb/ruby-warrior/curis-code
+I beat it. I posted my code here: [[curis-code]]
