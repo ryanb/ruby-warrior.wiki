@@ -1,3 +1,4 @@
+<pre>
 require 'set'
 
 class Player
@@ -151,3 +152,4 @@ class Player
 		return false
 	end
 end
+</pre>
