@@ -7,12 +7,8 @@ class Player
 	end
 
 	def play_turn(warrior)
-		updateInfoBeginTurn(warrior)
 		action(warrior)
 		updateInfoEndTurn(warrior)
-	end
-
-	def updateInfoBeginTurn(warrior)
 	end
 
 	def updateInfoEndTurn(warrior)
