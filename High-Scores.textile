@@ -3,9 +3,11 @@ The score must be based off the Epic result in the latest version of ruby-warrio
 You must post your solution to prove it.
 
 h2. Beginner
+# Jarod42 : 650 ([[code|JarodBeginner]])
 # *jspillers: 601* ( "code":http://github.com/jspillers/ruby-warrior-beginner-tower )
 # k776: 580  ( "code":http://wiki.github.com/ryanb/ruby-warrior/k776s-beginner-code )
 
 
 h2. Intermediate
+# Jarod42 : 982 ([[code|JarodIntermediate]])
 # scudco: 308  ( no code to prove score )
