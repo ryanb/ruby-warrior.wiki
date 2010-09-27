@@ -1,3 +1,4 @@
+```ruby
 class Player
 
 	def initialize()
@@ -147,3 +148,4 @@ class Player
 		return false
 	end
 end
+```
