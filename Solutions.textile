@@ -2,4 +2,6 @@
 
 [[k776's Beginner Code]]
 
+[[Jarod42's Code]]
+
 "Using the Subsumption Architecture by Rodney Brooks":http://github.com/akkartik/brooks-ruby-warrior/tree/master
