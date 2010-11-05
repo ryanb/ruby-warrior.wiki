@@ -1,1 +1,1 @@
-&nbsp;
+I am sorry. It seems to be a github's bug. I've been searching some code there and I came across with that strange thing. I'm able to edit this branch of wiki. I don't want make any harm. Sorry again.
