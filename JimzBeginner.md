@@ -1,3 +1,5 @@
+<pre>
+
 class Player
   def play_turn(warrior)
     # add your code here
@@ -27,27 +29,30 @@ class Player
 	    @backward = 1
     end
 
-  if @backward == 0
-    if warrior.look[0].to_s == "nothing"
-	if warrior.look[1].to_s == "nothing"
-	    if warrior.look[2].to_s == "Wizard" or warrior.look[2].to_s == "Thick Sludge" or warrior.look[2].to_s == "Archer" or warrior.look[2].to_s == "Sludge"
-		warrior.shoot!
+    if @backward == 0
+    	if warrior.look[0].to_s == "nothing"
+	    if warrior.look[1].to_s == "nothing"
+	    	if warrior.look[2].to_s == "Wizard" or warrior.look[2].to_s == "Thick Sludge" or warrior.look[2].to_s == "Archer" or warrior.look[2].to_s == "Sludge"
+		    warrior.shoot!
+	    	else
+	 	    warrior.walk!
+	    	end
+	    elsif warrior.look[1].to_s == "Wizard" or warrior.look[1].to_s == "Thick Sludge" or warrior.look[1].to_s == "Archer" or warrior.look[1].to_s == "Sludge"
+	    	warrior.shoot!
 	    else
-	 	warrior.walk!
+	    	warrior.walk!
 	    end
-	elsif warrior.look[1].to_s == "Wizard" or warrior.look[1].to_s == "Thick Sludge" or warrior.look[1].to_s == "Archer" or warrior.look[1].to_s == "Sludge"
-	    warrior.shoot!
-	else
-	    warrior.walk!
+    	elsif warrior.feel.captive?
+	    warrior.rescue!
+    	elsif warrior.feel.enemy?
+	    warrior.attack!
+    	elsif warrior.feel.wall?
+	    warrior.pivot!
 	end
-    elsif warrior.feel.captive?
-	warrior.rescue!
-    elsif warrior.feel.enemy?
-	warrior.attack!
-    elsif warrior.feel.wall?
-	warrior.pivot!
     end
-  end
     @backward = 0
   end
 end
+
+
+</pre>
