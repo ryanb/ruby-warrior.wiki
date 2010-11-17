@@ -1,3 +1,5 @@
+Sorry for the messiness and Yes, I am a dirty programmer... I just learn ruby for a day only.
+
 <pre>
 
 class Player
