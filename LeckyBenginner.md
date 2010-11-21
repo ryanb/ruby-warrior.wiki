@@ -3,7 +3,7 @@
 class Player
   def play_turn(warrior)
 	@action = false
-	@backward ||= false
+	@direction ||= :forward
 		
 	# shoot_backward!
   	if warrior.look(:backward)[2].enemy? and !@action
@@ -27,7 +27,7 @@ class Player
 	if !@action
 		for space in warrior.look
 			break if space.stairs? or space.captive?
-			@backward = true if space.wall?
+			@direction = :backward if space.wall?
 		end
 	end
   	
@@ -39,28 +39,18 @@ class Player
   	
   	# shoot!
   	if !@action
-  		if !@backward
-				for space in warrior.look
-					break if space.captive?
-					if space.enemy? and !@action
-						warrior.shoot!
-						@action = true
-					end
-				end
-			else
-				for space in warrior.look(:backward)
-					break if space.captive?
-					if space.enemy? and !@action
-						warrior.shoot!(:backward)
-						@action = true
-					end
-				end
+		for space in warrior.look(@direction)
+			break if space.captive?
+			if space.enemy? and !@action
+				warrior.shoot!(@direction)
+				@action = true
 			end
 		end
+	end
   	
   	# walk!
-	warrior.walk!(:backward) if !@action and @backward
-	warrior.walk! if !@action and !@backward
+	warrior.walk!(@direction) if !@action
   end  
 end# End Class Player
+
 ```
