@@ -1,3 +1,5 @@
+```ruby
+
 class Player
   def play_turn(warrior)
 	@action = false
