@@ -62,4 +62,4 @@ class Player
 	warrior.walk! if !@action and !@backward
   end  
 
-end# End Class Player
+end
