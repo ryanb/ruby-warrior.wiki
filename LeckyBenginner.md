@@ -1,4 +1,5 @@
 require 'set'
+
 class Player
 
   def play_turn(warrior)
