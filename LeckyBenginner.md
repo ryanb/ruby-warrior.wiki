@@ -1,7 +1,5 @@
-require 'set'
-
+```ruby
 class Player
-
   def play_turn(warrior)
 	@action = false
 	@backward ||= false
@@ -63,5 +61,4 @@ class Player
 	warrior.walk!(:backward) if !@action and @backward
 	warrior.walk! if !@action and !@backward
   end  
-
-end
+end# End Class Player
