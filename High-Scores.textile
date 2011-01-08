@@ -12,4 +12,5 @@ h2. Beginner
 
 h2. Intermediate
 # Jarod42 : 982 ([[code|JarodIntermediate]])
+# athom : 929 ([[code|yeerIntermediate]])
 # scudco: 308  ( no code to prove score )
