@@ -1,15 +1,24 @@
 ```ruby
 class Player
-	@@max_health = 20
-	@@low_health = 13
-	@@critical_health = 7
-	@@bestiary_of_the_ranged = {
-		"Captive"=>false,
-		"Sludge"=>false,
-		"Thick Sludge"=>false,
-		"Archer"=>true,
-		"Wizard"=>true
-	}
+
+	def initialize
+		@max_health = 20
+		@low_health = 13
+		@critical_health = 7
+		@bestiary_of_the_ranged = {
+			"Captive"=>false,
+			"Sludge"=>false,
+			"Thick Sludge"=>false,
+			"Archer"=>true,
+			"Wizard"=>true
+		}
+		
+		@previous_health = @max_health
+		
+		@enemy_ahead = false
+		@ranged_enemy = false
+		@backtrack = false
+	end
 	
 	def play_turn(warrior)	
 		start_of_turn_checks(warrior)
@@ -18,19 +27,11 @@ class Player
 	end
 	
 	def start_of_turn_checks(warrior)
-		if @min_health == nil
-			@min_health = @@low_health
-		end
-		
-		if @previous_health == nil
-			@previous_health = @@max_health
-		end
-		
 		@took_damage = warrior.health < @previous_health
 		
-		@injured = warrior.health < @min_health
+		@injured = warrior.health < @low_health
 		
-		@dieing = warrior.health < @@critical_health
+		@dieing = warrior.health < @critical_health
 		
 		@enemy_ahead = false
 		@ranged_enemy = false
@@ -42,23 +43,23 @@ class Player
 	end
 	
 	def survey_area(warrior)
-		@surroundings = warrior.look
+		surroundings = warrior.look
 			
-		@surroundings.each do |creature|
+		surroundings.each do |creature|
 			if not creature.empty? and not creature.wall?
 				puts "I see a #{creature} ahead!"
-				@ranged_enemy = @@bestiary_of_the_ranged[creature.to_s()]
+				@ranged_enemy = @bestiary_of_the_ranged[creature.to_s()]
 				@enemy_ahead = creature.enemy?
 				return
 			end
 		end
 		
-		@surroundings = warrior.look(:backward)
+		surroundings = warrior.look(:backward)
 		
-		@surroundings.each do |creature|
+		surroundings.each do |creature|
 			if not creature.empty? and not creature.wall?
 				puts "I see a #{creature} behind me!"
-				@ranged_enemy = @@bestiary_of_the_ranged[creature.to_s()]
+				@ranged_enemy = @bestiary_of_the_ranged[creature.to_s()]
 				@enemy_ahead = creature.enemy?
 				@backtrack = true
 				return
