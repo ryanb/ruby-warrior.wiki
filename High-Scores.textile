@@ -4,6 +4,7 @@ You must post your solution to prove it.
 
 h2. Beginner
 # Jarod42 : 650 ([[code|JarodBeginner]])
+# pejuko: 633 ( "code":https://github.com/pejuko/ruby-warrior-bots/blob/master/universal-beginner.rb )
 # Lecky : 630 ( "code":https://github.com/ryanb/ruby-warrior/wiki/LeckyBenginner)
 # Jmzcray : 626 ( "code":https://github.com/ryanb/ruby-warrior/wiki/JimzBeginner )
 # Guardia : 606 ([[code|Guardia's Beginner Code]])
@@ -13,5 +14,6 @@ h2. Beginner
 
 h2. Intermediate
 # Jarod42 : 982 ([[code|JarodIntermediate]])
+# pejuko : 941 ( "code":https://github.com/pejuko/ruby-warrior-bots/blob/master/universal-intermediate.rb )
 # athom : 929 ([[code|yeerIntermediate]])
 # scudco: 308  ( no code to prove score )
