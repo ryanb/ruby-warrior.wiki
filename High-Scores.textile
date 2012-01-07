@@ -16,5 +16,6 @@ h2. Beginner
 h2. Intermediate
 # Jarod42 : 982 ([[code|JarodIntermediate]])
 # pejuko : 941 ( "code":https://github.com/pejuko/ruby-warrior-bots/blob/master/universal-intermediate.rb )
+# ctide : 939 ( "code":https://gist.github.com/1573464 )
 # athom : 929 ([[code|yeerIntermediate]])
 # scudco: 308  ( no code to prove score )
