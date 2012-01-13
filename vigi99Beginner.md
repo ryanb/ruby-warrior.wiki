@@ -1,6 +1,7 @@
 `
 # beginner's luck with ruby-warrior --vigi99
 class Player
+
   	def initialize
   		@health_max = @current_health = @hp_before_last_turn = 20
   		@warrior = @last_command = @rescueDone = nil
