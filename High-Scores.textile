@@ -8,6 +8,7 @@ h2. Beginner
 # Lecky : 630 ( "code":https://github.com/ryanb/ruby-warrior/wiki/LeckyBenginner)
 # dudektria: 628 ( "code":https://github.com/ryanb/ruby-warrior/wiki/dudektria%27s-Beginner-Code )
 # Jmzcray : 626 ( "code":https://github.com/ryanb/ruby-warrior/wiki/JimzBeginner )
+# vigi99 : 614 ( "code":https://github.com/ryanb/ruby-warrior/wiki/vigi99Beginner )
 # Guardia : 606 ([[code|Guardia's Beginner Code]])
 # *jspillers: 601* ( "code":http://github.com/jspillers/ruby-warrior-beginner-tower )
 # k776: 580  ( "code":http://wiki.github.com/ryanb/ruby-warrior/k776s-beginner-code )
