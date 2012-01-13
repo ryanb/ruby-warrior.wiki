@@ -1,7 +1,7 @@
-`
 # beginner's luck with ruby-warrior --vigi99
+# Code Written to get max points. :D
+<pre>
 class Player
-
   	def initialize
   		@health_max = @current_health = @hp_before_last_turn = 20
   		@warrior = @last_command = @rescueDone = nil
@@ -113,4 +113,4 @@ class Player
   		(@current_health.to_f/@health_max.to_f) * 100
   	end
 end
-`
+</pre>
