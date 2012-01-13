@@ -1,11 +1,9 @@
-# beginner's luck with ruby-warrior --vigi99
 # Code Written to get max points. :D
 <pre>
 class Player
   	def initialize
   		@health_max = @current_health = @hp_before_last_turn = 20
   		@warrior = @last_command = @rescueDone = nil
-  		@health_history = []
   	end
 
   	def play_turn(warrior)
@@ -77,7 +75,6 @@ class Player
   	def updateGlobals
   		@hp_before_last_turn = @current_health
   		@current_health = @warrior.health
-  		@health_history << @current_health
   	end
 
   	def decideToFightOrFlee
@@ -101,16 +98,16 @@ class Player
   		@rescueDone = true
   	end
 
+    def rest
+      @warrior.rest!
+    end
+
+    def hp_in_percentage
+      (@current_health.to_f/@health_max.to_f) * 100
+    end
+
   	def weAreBeingHit?
-  		(@health_history[-1] - @health_history[-2]  < 0 ) ? true : false
-  	end
-
-  	def rest
-  		@warrior.rest!
-  	end
-
-  	def hp_in_percentage
-  		(@current_health.to_f/@health_max.to_f) * 100
+  	  (@hp_before_last_turn > @current_health) ? true : false
   	end
 end
 </pre>
