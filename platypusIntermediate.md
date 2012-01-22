@@ -1,15 +1,16 @@
-    class Player
-      def initialize
+```ruby
+class Player
+  def initialize
 	@bound = []
 	@health = 20
 	@detonate = 0
 	@roped = 0
 	@directions = [:forward, :right, :backward, :left]
 	@bombs = 0
-    end
+  end
 
-    def play_turn(warrior)
-    if stop_ticking(warrior) != nil and !warrior.feel(stop_ticking(warrior)).enemy? and   !warrior.feel(stop_ticking(warrior)).empty? 
+  def play_turn(warrior)
+	if stop_ticking(warrior) and warrior.feel(stop_ticking(warrior)).captive?
 		warrior.rescue!(stop_ticking(warrior))
 	elsif stop_ticking(warrior) != nil and warrior.feel(stop_ticking(warrior)).empty?
 		if @bound.length != 0
@@ -45,17 +46,14 @@
 		@detonate -= 1
 	else
 	end
-    end
+  end
   
-    def walk_where(warrior)
+  def walk_where(warrior)
 	captive = Array.new
-	enemy = Array.new
 	empty = Array.new
 	warrior.listen.each_index do |x|
 		if warrior.listen[x].captive?
 			captive.push(x)
-		elsif warrior.listen[x].enemy?
-			enemy.push(x)
 		end
 	end
 	@directions.each do |x|
@@ -65,16 +63,16 @@
 	end
 	if captive[0] != nil and !warrior.feel(warrior.direction_of(warrior.listen[captive[0]])).stairs?
 		return warrior.direction_of(warrior.listen[captive[0]])
-	elsif enemy[0] != nil and !warrior.feel(warrior.direction_of(warrior.listen[enemy[0]])).stairs?
-		return warrior.direction_of(warrior.listen[enemy[0]])
-	elsif captive[0] != nil or enemy[0] != nil
+	elsif warrior.listen[0] and !warrior.feel(warrior.direction_of(warrior.listen[0])).stairs?
+		return warrior.direction_of(warrior.listen[0])
+	elsif warrior.listen[0] 
 		return empty[0]
 	else
 		return warrior.direction_of_stairs
 	end
-    end
+  end
   
-    def attack_enemy(warrior)
+  def attack_enemy(warrior)
 	enemy = nil
 	captive = nil
 	@directions.each do |x|
@@ -86,14 +84,14 @@
 	end
 	if enemy != nil
 		return enemy
-	elsif captive != nil and ((attack_captive(warrior) and !warrior.feel(captive).unit.character == "C") or (@roped >  0 and warrior.feel(captive).unit.character == "s"))
+	elsif captive != nil and warrior.feel(captive).unit.character != "C"
 		return captive
 	else
 		return @bound[0]
 	end
-    end
+  end
   
-    def bind_enemy(warrior)
+  def bind_enemy(warrior)
 	enemy = Array.new
 	@directions.each do |x|
 		if warrior.feel(x).enemy?
@@ -105,14 +103,12 @@
 		return enemy[1]
 	elsif enemy.length > 1
 		return enemy [0]
-	elsif enemy.length == 1 and warrior.health <= 3 and warrior.feel(enemy[0]).unit.health > 5 and enemy[0] != stop_ticking(warrior) 
-		return enemy [0]
 	else
 		return nil
 	end
-    end
+  end
 
-    def get_health(warrior)
+  def get_health(warrior)
 	health = []
 	warrior.listen.each_index do |x|
 		if warrior.listen[x].enemy?
@@ -122,18 +118,16 @@
 	end
 	if health.length == 0 and @bound.length == 0 and !attack_captive(warrior)
 		return false
-	elsif warrior.listen.length == 0
+	elsif !warrior.listen[0]
 		return false
 	elsif warrior.health <= minimum_health(warrior) and warrior.health >= @health 
 		return true
 	elsif warrior.health <= minimum_health(warrior) and @detonate == 1 and warrior.health >= @health - 4
 		return true
-	else
-		return false
 	end
-    end
+  end
 
-    def stop_ticking(warrior)
+  def stop_ticking(warrior)
 	ticking = Array.new
 	warrior.listen.each_index do |x|
 		if warrior.listen[x].ticking?
@@ -141,14 +135,12 @@
 		else
 		end
 	end
-	if ticking.length > 0 and @bombs != 2 and (warrior.health > 10 or warrior.health == @health) 
+	if ticking[0] and @bombs != 2 and (warrior.health > 10 or warrior.health == @health) 
 			return warrior.direction_of(warrior.listen[ticking[0]])
-	else 
-		return nil
 	end
-    end
+  end
 
-    def detonate_bomb(warrior)
+  def detonate_bomb(warrior)
 	unsafe = 0
 	warrior.listen.each_index do |x|
 		if warrior.listen[x].captive? and warrior.distance_of(warrior.listen[x]) > unsafe
@@ -162,9 +154,9 @@
 	else
 		return false
 	end
-    end
+  end
  
-    def minimum_health(warrior)
+  def minimum_health(warrior)
 	health = 1
 	sludge = 0
 	thick = 0
@@ -184,9 +176,9 @@
 		end
 	end
 	return health
-    end
+  end
 
-    def captive_rescue(warrior)
+  def captive_rescue(warrior)
 	captive = Array.new
 	@directions.each do |x|
 		if warrior.feel(x).captive?
@@ -195,9 +187,9 @@
 		end
 	end
 	return captive[0]
-    end
+  end
 
-    def attack_captive(warrior)
+  def attack_captive(warrior)
 	check = 0
 	warrior.listen.each_index do |x|
 		if warrior.listen[x].captive?  
@@ -209,5 +201,6 @@
 	else
 		return false
 	end
-    end
-    end
+  end
+end
+```
