@@ -1,3 +1,4 @@
+```ruby
     class Player
        def play_turn(warrior)
         	if @shots == nil and @unsafe == nil
@@ -67,4 +68,4 @@
 	end
     end
     end
-
+```
