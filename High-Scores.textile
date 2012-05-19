@@ -3,6 +3,7 @@ The score must be based off the Epic result in the latest version of ruby-warrio
 You must post your solution to prove it.
 
 h2. Beginner
+# Apoema : 656 ( "code":https://github.com/ryanb/ruby-warrior/wiki/Apoema%27s-code )
 # platypus : 654 ( "code":https://github.com/ryanb/ruby-warrior/wiki/platypusBeginner )
 # Jarod42 : 650 ([[code|JarodBeginner]])
 # pejuko: 633 ( "code":https://github.com/pejuko/ruby-warrior-bots/blob/master/universal-beginner.rb )
