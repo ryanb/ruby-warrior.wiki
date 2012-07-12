@@ -8,6 +8,7 @@ h2. Beginner
 # Jarod42 : 650 ([[code|JarodBeginner]])
 # pejuko: 633 ( "code":https://github.com/pejuko/ruby-warrior-bots/blob/master/universal-beginner.rb )
 # Lecky : 630 ( "code":https://github.com/ryanb/ruby-warrior/wiki/LeckyBenginner)
+# Kallak: 628 ( "code":https://github.com/kallak/my-ruby-warrior/blob/master/beginner/player.rb)
 # dudektria: 628 ( "code":https://github.com/ryanb/ruby-warrior/wiki/dudektria%27s-Beginner-Code )
 # Jmzcray : 626 ( "code":https://github.com/ryanb/ruby-warrior/wiki/JimzBeginner )
 # viig99 : 614 ("code":https://github.com/viig99/Euler-Solutions-in-Ruby/blob/master/rubywarrior/vigi99-beginner/player.rb)
