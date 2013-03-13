@@ -1,7 +1,5 @@
 ```ruby
 class Player
-  attr_reader :dir, :retreating
-
   def initialize
     @dir = :backward
     @retreating = false
@@ -23,7 +21,6 @@ class Player
 
   def handle_empty
     if taking_damage?
-      # low_on_health? && !@retreating ? retreat! : @warrior.walk!(@dir)
       low_on_health? && !@retreating ? retreat! : @warrior.shoot!(@dir)
     elsif enemies_ahead?
       @warrior.shoot!(@dir)
@@ -37,7 +34,6 @@ class Player
       when @space.captive? then handle_captive
       when @space.wall? then handle_wall
       when @space.enemy? then handle_enemy
-      else raise UnknownSpaceType
     end
   end
 
@@ -89,8 +85,5 @@ class Player
     look[1].enemy? || (look[2].enemy? && !look[1].captive?)
   end
 
-end
-
-class UknownSpaceType < Exception
 end
 ```
