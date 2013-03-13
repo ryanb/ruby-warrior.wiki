@@ -14,8 +14,8 @@ h2. Beginner
 # viig99 : 614 ("code":https://github.com/viig99/Euler-Solutions-in-Ruby/blob/master/rubywarrior/vigi99-beginner/player.rb)
 # Montell : 612 ("code":https://github.com/ryanb/ruby-warrior/wiki/Montell%27s-Code)
 # Guardia : 606 ([[code|Guardia's Beginner Code]])
-# *jspillers: 601* ( "code":http://github.com/jspillers/ruby-warrior-beginner-tower )
-# *wkoch: 589* ( "code":https://github.com/wkoch/my_ruby-warrior/blob/master/player.rb )
+# jspillers: 601 ( "code":http://github.com/jspillers/ruby-warrior-beginner-tower )
+# wkoch: 589 ( "code":https://github.com/wkoch/my_ruby-warrior/blob/master/player.rb )
 # connermcd: 581 ( "code":https://github.com/ryanb/ruby-warrior/wiki/connermcd's-code )
 # k776: 580  ( "code":http://wiki.github.com/ryanb/ruby-warrior/k776s-beginner-code )
 
