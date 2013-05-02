@@ -27,5 +27,6 @@ h2. Intermediate
 # pejuko : 941 ( "code":https://github.com/pejuko/ruby-warrior-bots/blob/master/universal-intermediate.rb )
 # ctide : 939 ( "code":https://gist.github.com/1573464 )
 # athom : 929 ([[code|yeerIntermediate]])
+# jairovm : 920 ("code":https://github.com/jairovm/jvm-rubywarrior/tree/master/rubywarrior/jvm-intermediate)
 # connermcd: 889 ( "code":https://github.com/ryanb/ruby-warrior/wiki/connermcd's-intermediate-code )
 # scudco: 308  ( no code to prove score )
