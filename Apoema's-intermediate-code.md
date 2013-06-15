@@ -30,18 +30,14 @@ class Player
 				andar(@direcao)
 			elsif @redor.refens != nil
 				@heroi.rescue!(@redor.refens)
-				mapeara(@redor.refens, "nothing")
+				mapeara(@redor.refens, :nothing)
 				@distbomba = @distbomba == 1 ? 0 : @distbomba
 			elsif @bombear
 				detonar(@direcao)
 			elsif @level4
 				andar(:backward)
 				@level4 = false
-			elsif @level5
-				andar(:left)
-				@level5 = false
 			elsif @level6 && @direcao == :right
-				puts "AONDE"
 				andar(:backward)
 			elsif @objetivo == "Thick Sludge"
 				lutar_thick(:longe)
@@ -51,16 +47,19 @@ class Player
 				andar(@direcao)
 			end
 		when 1
-			possodevodesviar = (@distbomba > 0 && !(@heroi.feel(:left).to_s == "wall" && @heroi.feel(:right).to_s == "wall") && $mapa[dirmapa(:left)] != :preso)
+			possodevodesviar = (@distbomba > 0 && !(@heroi.feel(:left).to_s == "wall" && @heroi.feel(:right).to_s == "wall") && @redor.left != "preso")
+			#possodevodesviar = @distbomba > 0 && @heroi.feel(:left).empty?
 
 			if possodevodesviar
 				if @pelafrente == "nothing"
 					andar(@direcao)
-				elsif @heroi.feel(:left).to_s == "nothing"
+				elsif @heroi.feel(:left).empty?
 					andar(:left)
 					@level6 = true
-				elsif @heroi.feel(:forward).to_s == "nothing"
+				elsif @heroi.feel(:forward).empty?
 					andar(:forward)
+				else
+					puts "Isso não deveria estar acontecendo"
 				end
 			elsif @pelafrente == "Sludge"
 				lutar_sludge
@@ -68,7 +67,7 @@ class Player
 				lutar_thick(:perto)
 			elsif @redor.refens != nil
 				@heroi.rescue!(@redor.refens)
-				mapeara(@redor.refens, "nothing")
+				mapeara(@redor.refens, :nothing)
 				@distbomba = @distbomba == 1 ? 0 : @distbomba
 			elsif @bombear
 				detonar(@direcao)
@@ -86,7 +85,7 @@ class Player
 		when 3
 			if !@redor.refens.nil?
 				@heroi.rescue!(@redor.refens)
-				mapeara(@redor.refens, "nothing")
+				mapeara(@redor.refens, :nothing)
 				@distbomba = @distbomba == 1 ? 0 : @distbomba
 			elsif !@redor.nada.nil?
 				andar(@redor.nada)
@@ -102,8 +101,6 @@ class Player
 
 		if @heroi.listen().to_s == "[Captive, Captive, Sludge, Thick Sludge, Sludge]"
 			@level4 = true
-		elsif @heroi.listen().to_s == "[Thick Sludge, Thick Sludge, Captive]" && @level5.nil?
-			@level5 = true
 		end
 
 		contarbombar = 0
@@ -149,15 +146,18 @@ class Player
 
 	def mapear()
 		@lados.each do |lado|
-			posicao = posicao(lado)
-			$mapa[posicao] = $mapa[posicao].nil? ? @heroi.feel(lado) : $mapa[posicao]
-			$mapa[posicao + ["vida"]] = $mapa[posicao + ["vida"]].nil? ? 0 : $mapa[posicao + ["vida"]]
+			posicao = @posicaoatual
+			for i in 0..2
+				posicao = posicao.somarvetor(dirmapa(lado))
+				$mapa[posicao] = $mapa[posicao].nil? ? @heroi.look(lado)[i] : $mapa[posicao]
+				$mapa[posicao + [:vida]] = $mapa[posicao + [:vida]].nil? ? 0 : $mapa[posicao + [:vida]]
 
-			case @heroi.feel(lado).to_s
-			when "Sludge"
-				$mapa[posicao + ["vida"]] += $mapa[posicao + ["vida"]] < 1 ? 12 : 0
-			when "Thick Sludge"
-				$mapa[posicao + ["vida"]] += $mapa[posicao + ["vida"]] < 1 ? 24 : 0
+				case @heroi.look(lado)[i].to_s
+				when "Sludge"
+					$mapa[posicao + [:vida]] += $mapa[posicao + [:vida]] < 1 ? 12 : 0
+				when "Thick Sludge"
+					$mapa[posicao + [:vida]] += $mapa[posicao + [:vida]] < 1 ? 24 : 0
+				end
 			end
 		end
 		@redor.sentir(@posicaoatual)
@@ -175,7 +175,7 @@ class Player
 		contador = 0
 		@lados.each do |lado|
 			posicao2 = posicao.somarvetor(dirmapa(lado))
-			if $mapa[posicao2] == :preso && $mapa[posicao2 + ["vida"]] > 0
+			if $mapa[posicao2] == :preso && $mapa[posicao2 + [:vida]] > 0
 				contador += 1
 			end
 		end
@@ -188,8 +188,13 @@ class Player
 	end
 
 	def andar(lado)
-		@heroi.walk!(lado)
-		@posicaoatual = posicao(lado)
+		if $mapa[posicao(lado)] != :nothing && $mapa[posicao(lado)] != :preso && $mapa[posicao(lado)].stairs? && @objetivo != "Escadas"
+			@heroi.walk!(:left)
+			@posicaoatual = posicao(:left)
+		else
+			@heroi.walk!(lado)
+			@posicaoatual = posicao(lado)
+		end
 		@andou = true
 	end
 
@@ -206,13 +211,13 @@ class Player
 			end
 
 			posicao = posicao(lado)
-			$mapa[posicao + ["vida"]] -= 8
+			$mapa[posicao + [:vida]] -= 8
 			@lados.each do |lado|
 				if posicao.somarvetor(dirmapa(lado)) != @posicaoatual
-					if $mapa[posicao.somarvetor(dirmapa(lado)) + ["vida"]].nil? 
-						$mapa[posicao.somarvetor(dirmapa(lado)) + ["vida"]] = -4
+					if $mapa[posicao.somarvetor(dirmapa(lado)) + [:vida]].nil? 
+						$mapa[posicao.somarvetor(dirmapa(lado)) + [:vida]] = -4
 					else 
-						$mapa[posicao.somarvetor(dirmapa(lado)) + ["vida"]] -= 4
+						$mapa[posicao.somarvetor(dirmapa(lado)) + [:vida]] -= 4
 					end
 				end
 			end	
@@ -226,14 +231,12 @@ class Player
 			posicao = posicao.somarvetor(dirmapa(@direcao))
 		end
 
-		vida = $mapa[posicao + ["vida"]]
+		vida = $mapa[posicao + [:vida]]
 		if vida.nil?
 			vida = 24
 		elsif vida < 0
 			vida += 24
 		end
-
-		puts vida
 
 		case distancia
 		when :longe
@@ -259,7 +262,7 @@ class Player
 
 	def lutar_sludge(distancia=:perto)
 		posicao = posicao(@direcao)
-		vida = $mapa[posicao + ["vida"]]
+		vida = $mapa[posicao + [:vida]]
 
 		case distancia
 		when :longe
@@ -329,11 +332,9 @@ class Redor
 	def inimigos
 		contador = 0
 		@lados.map do |lado|
-			contador += contador(lado)
-			contador
+			contador += contador(lado, "Sludge", "Thick Sludge")
 		end
-
-		return contador
+		contador
 	end
 
 	def alvo
@@ -341,93 +342,30 @@ class Redor
 		alvos = ["Captive", "preso", "Sludge", "Thick Sludge"]
 
 		alvos.each do |alvo|
-			if !achar(alvo).nil?
-				ret = achar(alvo)
-			end
+			if !achar(alvo).nil? then ret = achar(alvo) end
 		end
 
 		ret
 	end
 
 	def nada
-		ret = nil
-		if !achar("nothing").nil?
-			ret = achar("nothing")
-		end
-		ret
+		!achar("nothing").nil? ? achar("nothing") : nil
+	end
+
+	def refens
+		!achar("Captive").nil? ? achar("Captive") : nil
+	end
+
+	def contador(lado, *oque)
+		oque.include?(eval("@#{lado.to_s}")) ? 1 : 0
 	end
 
 	def achar(oque)
 		ret = nil
-		if @forward == oque
-			ret = :forward
-		elsif @backward == oque
-			ret = :backward
-		elsif @left == oque
-			ret = :left
-		elsif @right == oque
-			ret = :right
-		end
-		ret
-	end
-
-	def presos
-		contador = 0
 		@lados.map do |lado|
-			case lado
-			when :forward
-				contador += @forward == "preso" ? 1 : 0
-			when :backward
-				contador += @backward == "preso" ? 1 : 0
-			when :left
-				contador += @left == "preso" ? 1 : 0
-			when :right
-				contador += @right == "preso" ? 1 : 0
-			end
-		end
-		contador
-	end
-
-	def refens
-		ret = nil
-		if @forward == "Captive"
-			ret = :forward
-		elsif @backward == "Captive"
-			ret = :backward
-		elsif @left == "Captive"
-			ret = :left
-		elsif @right == "Captive"
-			ret = :right
+			if oque.include?(eval("@#{lado.to_s}")) then ret = lado end
 		end
 		ret
-	end
-
-	def contador(lado)
-		case lado
-		when :forward
-			ret = (@forward == "Sludge" || @forward == "Thick Sludge") ? 1 : 0
-		when :backward
-			ret = (@backward == "Sludge" || @backward == "Thick Sludge") ? 1 : 0
-		when :left
-			ret = (@left == "Sludge" || @left == "Thick Sludge") ? 1 : 0
-		when :right
-			ret = (@right == "Sludge" || @right == "Thick Sludge") ? 1 : 0
-		end
-
-		ret
-	end
-
-	def definir(lado, oque)
-		case lado
-		when :forward
-			@forward = oque
-		when :backward
-			@backward = oque
-		when :left
-			@left = oque
-		when :right
-			@right = oque
-		end
 	end
 
 	def sentir(posicaoatual)
