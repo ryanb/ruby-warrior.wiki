@@ -25,8 +25,8 @@ h2. Beginner
 h2. Intermediate
 # Apoema : 1067 ( "code":https://github.com/ryanb/ruby-warrior/wiki/Apoema's-intermediate-code )
 # platypus : 986  ( "code":https://github.com/ryanb/ruby-warrior/wiki/platypusIntermediate )
+# Quim: 985 ( "code":https://gist.github.com/quimcalpe/6113558 )
 # Jarod42 : 982 ([[code|JarodIntermediate]])
-# Quim: 947 ( "code":https://gist.github.com/quimcalpe/6113558 )
 # pejuko : 941 ( "code":https://github.com/pejuko/ruby-warrior-bots/blob/master/universal-intermediate.rb )
 # ctide : 939 ( "code":https://gist.github.com/1573464 )
 # athom : 929 ([[code|yeerIntermediate]])
