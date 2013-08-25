@@ -12,6 +12,7 @@ h2. Beginner
 # Kallak: 628 ( "code":https://github.com/kallak/my-ruby-warrior/blob/master/beginner/player.rb)
 # dudektria: 628 ( "code":https://github.com/ryanb/ruby-warrior/wiki/dudektria%27s-Beginner-Code )
 # Jmzcray : 626 ( "code":https://github.com/ryanb/ruby-warrior/wiki/JimzBeginner )
+# kmayer : 626 ( "code":https://gist.github.com/kmayer/6335552 )
 # jairovm : 616 ( "code":https://github.com/jairovm/jvm-rubywarrior/tree/master/rubywarrior/jvm-beginner )
 # viig99 : 614 ("code":https://github.com/viig99/Euler-Solutions-in-Ruby/blob/master/rubywarrior/vigi99-beginner/player.rb)
 # Montell : 612 ("code":https://github.com/ryanb/ruby-warrior/wiki/Montell%27s-Code)
