@@ -13,3 +13,5 @@
 [[dudektria's Beginner Code]]
 
 "anti AI code":https://gist.github.com/1075623
+
+"garbados' Intermediate Epic Solution":https://gist.github.com/garbados/8305287
