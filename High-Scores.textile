@@ -7,7 +7,7 @@ h2. Beginner
 # platypus : 654 ( "code":https://github.com/ryanb/ruby-warrior/wiki/platypusBeginner )
 # Quim: 651 ( "code":https://gist.github.com/quimcalpe/6104637 )
 # Jarod42 : 650 ([[code|JarodBeginner]])
-# jlthai : 646 ( "code": https://github.com/jlthai/rubywarrior/blob/master/jimmy-beginner/player.rb )
+# jlthai : 646 ( "code":https://github.com/jlthai/rubywarrior/blob/master/jimmy-beginner/player.rb )
 # loopdeloop : 634 ( "code":https://github.com/loopdeloop/ruby-warrior/blob/master/player.rb )
 # pejuko: 633 ( "code":https://github.com/pejuko/ruby-warrior-bots/blob/master/universal-beginner.rb )
 # Lecky : 630 ( "code":https://github.com/ryanb/ruby-warrior/wiki/LeckyBenginner)
