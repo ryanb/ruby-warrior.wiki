@@ -44,7 +44,7 @@ class Player
   end 
   
   def dying?(warrior)
-    warrior.health <= 11
+    warrior.health <= 9
   end
   
   def turn_around?(warrior)
@@ -75,6 +75,5 @@ class Player
   def captive_behind?(warrior)
     warrior.look(:backward).any? {|space| space.captive?}  
   end
-
 end
 ```
