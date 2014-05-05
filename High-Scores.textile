@@ -27,6 +27,7 @@ h2. Beginner
 
 h2. Intermediate
 # Apoema : 1067 ( "code":https://github.com/ryanb/ruby-warrior/wiki/Apoema's-intermediate-code )
+# vayerx : 999 ( "code":https://github.com/vayerx/ruby-warrior/blob/a4338dc1c19ae5837e6b5c52f7f3051c6d42c2e3/testsuite/warrior_intermediate.rb )
 # platypus : 986  ( "code":https://github.com/ryanb/ruby-warrior/wiki/platypusIntermediate )
 # Quim: 985 ( "code":https://gist.github.com/quimcalpe/6113558 )
 # Jarod42 : 982 ([[code|JarodIntermediate]])
