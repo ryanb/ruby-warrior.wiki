@@ -35,5 +35,6 @@ h2. Intermediate
 # ctide : 939 ( "code":https://gist.github.com/1573464 )
 # athom : 929 ([[code|yeerIntermediate]])
 # jairovm : 920 ("code":https://github.com/jairovm/jvm-rubywarrior/tree/master/rubywarrior/jvm-intermediate)
+# dannyfreeman: 911 ("code":https://github.com/ryanb/ruby-warrior/wiki/dannyfreeman%27s-intermediate-code)
 # connermcd: 889 ( "code":https://github.com/ryanb/ruby-warrior/wiki/connermcd's-intermediate-code )
 # scudco: 308  ( no code to prove score )
