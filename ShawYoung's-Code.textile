@@ -1,3 +1,4 @@
+```ruby
 class Player
 $safeLine=12
 #0left 1right
@@ -124,4 +125,4 @@ $needRest=false
 	return false
   end
  end
-  
+```
