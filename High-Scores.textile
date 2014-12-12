@@ -15,13 +15,14 @@ h2. Beginner
 # dudektria: 628 ( "code":https://github.com/ryanb/ruby-warrior/wiki/dudektria%27s-Beginner-Code )
 # Jmzcray : 626 ( "code":https://github.com/ryanb/ruby-warrior/wiki/JimzBeginner )
 # kmayer : 626 ( "code":https://gist.github.com/kmayer/6335552 )
+# ShawYoung: 618 ("code":https://github.com/ryanb/ruby-warrior/wiki/ShawYoung's-Code)
 # Montell : 617 ("code":https://github.com/ryanb/ruby-warrior/wiki/Montell%27s-Code)
 # jairovm : 616 ( "code":https://github.com/jairovm/jvm-rubywarrior/tree/master/rubywarrior/jvm-beginner )
 # viig99 : 614 ("code":https://github.com/viig99/Euler-Solutions-in-Ruby/blob/master/rubywarrior/vigi99-beginner/player.rb)
 # Guardia : 606 ([[code|Guardia's Beginner Code]])
 # jspillers: 601 ( "code":http://github.com/jspillers/ruby-warrior-beginner-tower )
 # wkoch: 589 ( "code":https://github.com/wkoch/my_ruby-warrior/blob/master/player.rb )
-# ShawYoung: 587 ("code":https://github.com/ryanb/ruby-warrior/wiki/ShawYoung's-Code)
+
 # connermcd: 581 ( "code":https://github.com/ryanb/ruby-warrior/wiki/connermcd's-beginner-code )
 # k776: 580  ( "code":http://wiki.github.com/ryanb/ruby-warrior/k776s-beginner-code )
 
