@@ -96,6 +96,10 @@ $needRest=false
 		if enemyInBack(warrior)&&$direction==1
 			warrior.walk!
 			$lastAction=1
+		elsif captiveInBack(warrior)
+			puts "cp Back"
+			turn(warrior)
+			
 		elsif 
 			warrior.shoot!
 			$lastAction=4
@@ -106,6 +110,17 @@ $needRest=false
 	end
   end
   
+  def captiveInBack(warrior)
+	
+	array=warrior.look:backward
+	for i in 0..2
+		if array[i].captive?
+			return true
+		end
+	end
+	return false
+  
+  end
   def turn (warrior)
 	if($direction==1)
 		$direction=0
@@ -125,4 +140,6 @@ $needRest=false
 	return false
   end
  end
+  
+
 ```
