@@ -1,7 +1,6 @@
 Sorry for the messiness and Yes, I am a dirty programmer... I just learn ruby for a day only.
 
-<pre>
-
+```ruby
 class Player
   def play_turn(warrior)
     # add your code here
@@ -55,6 +54,4 @@ class Player
     @backward = 0
   end
 end
-
-
-</pre>
+```
