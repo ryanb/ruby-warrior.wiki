@@ -19,7 +19,7 @@ Your average grade for this tower is: B
 ```
 
 
-```
+```ruby
 class Player
 
   def under_attack?
