@@ -32,6 +32,7 @@ h2. Intermediate
 # platypus : 986  ( "code":https://github.com/ryanb/ruby-warrior/wiki/platypusIntermediate )
 # Quim: 985 ( "code":https://gist.github.com/quimcalpe/6113558 )
 # Jarod42 : 982 ([[code|JarodIntermediate]])
+# Evmorov : 964 ( "code":https://github.com/Evmorov/ruby-warrior-solution/blob/master/player.rb )
 # pejuko : 941 ( "code":https://github.com/pejuko/ruby-warrior-bots/blob/master/universal-intermediate.rb )
 # ctide : 939 ( "code":https://gist.github.com/1573464 )
 # athom : 929 ([[code|yeerIntermediate]])
