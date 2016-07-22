@@ -15,6 +15,7 @@ h2. Beginner
 # dudektria: 628 ( "code":https://github.com/ryanb/ruby-warrior/wiki/dudektria%27s-Beginner-Code )
 # Jmzcray : 626 ( "code":https://github.com/ryanb/ruby-warrior/wiki/JimzBeginner )
 # kmayer : 626 ( "code":https://gist.github.com/kmayer/6335552 )
+# kibyegn : 623 ("code":https://github.com/ryanb/ruby-warrior/wiki/kibyegn%27s-beginner-solution)
 # ShawYoung: 618 ("code":https://github.com/ryanb/ruby-warrior/wiki/ShawYoung's-Code)
 # Montell : 617 ("code":https://github.com/ryanb/ruby-warrior/wiki/Montell%27s-Code)
 # jairovm : 616 ( "code":https://github.com/jairovm/jvm-rubywarrior/tree/master/rubywarrior/jvm-beginner )
