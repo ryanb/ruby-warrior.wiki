@@ -1,4 +1,5 @@
-`class Player
+`
+class Player
   CRITICAL_HEALTH = 4
 
   def play_turn(warrior)
